@@ -24,7 +24,7 @@ public class ConfigScreen extends Screen {
         addSlider(x, y + 24, "Range", 1, 6, config.range, v -> config.range = v);
         addSlider(x, y + 48, "FOV", 5, 90, config.fov, v -> config.fov = v);
         addDrawableChild(ButtonWidget.builder(sideText(), button -> {
-            config.side = config.side >= 1 ? -1 : config.side + 1;
+            config.side = config.side >= 2 ? -1 : config.side + 1;
             button.setMessage(sideText());
         }).dimensions(x, y + 72, 200, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Done"), b -> close())
@@ -32,7 +32,7 @@ public class ConfigScreen extends Screen {
     }
 
     private Text sideText() {
-        String name = config.side < 0 ? "Left" : config.side > 0 ? "Right" : "Center";
+        String name = config.side == 2 ? "Auto" : config.side < 0 ? "Left" : config.side > 0 ? "Right" : "Center";
         return Text.literal("Aim point: " + name);
     }
 
