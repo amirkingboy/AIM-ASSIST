@@ -49,6 +49,12 @@ public class AimAssist implements ClientModInitializer {
         return client.getServer() != null && !client.getServer().isRemote();
     }
 
+    // 2 = Auto: حرکت به راست، سمت چپ هدف؛ حرکت به چپ، سمت راست هدف
+    private double aimSide(MinecraftClient client) {
+        if (config.side != 2) return config.side;
+        return Math.signum(client.player.input.movementSideways);
+    }
+
     private void aim(MinecraftClient client) {
         long now = System.nanoTime();
         double seconds = Math.min((now - lastFrame) / 1_000_000_000.0, 0.05);
@@ -69,7 +75,7 @@ public class AimAssist implements ClientModInitializer {
             Vec3d d = e.getBoundingBox().getCenter().subtract(eye);
             // جابه‌جا کردن نقطه هدف به چپ (-1)، وسط (0) یا راست (1)
             Vec3d right = new Vec3d(-d.z, 0, d.x).normalize();
-            d = d.add(right.multiply(config.side * e.getWidth() * 0.35));
+            d = d.add(right.multiply(aimSide(client) * e.getWidth() * 0.35));
             float yaw = (float) Math.toDegrees(Math.atan2(d.z, d.x)) - 90f;
             float pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
             float dy = MathHelper.wrapDegrees(yaw - client.player.getYaw());
